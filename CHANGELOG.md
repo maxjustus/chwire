@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Package
+
+- Include the runtime files required to import `@maxjustus/chwire/source` from the npm package.
+
 ## 1.2.0
 
 ### Added
