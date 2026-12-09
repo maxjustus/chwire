@@ -87,9 +87,10 @@ function parseEnums(enumsCpp: string): Map<string, string[]> {
   const enums = new Map<string, string[]>();
 
   // Match IMPLEMENT_SETTING_ENUM(EnumName, ..., {{"value1", ...}, {"value2", ...}})
-  // Pattern captures the enum name and the entire block of value mappings
+  // Pattern captures the enum name and the entire block of value mappings.
+  // A MULTI_ENUM setting takes a comma-separated list, so it stays a string.
   const implPattern =
-    /IMPLEMENT_SETTING_(?:MULTI_)?ENUM\s*\(\s*(\w+)\s*,\s*\w+::\w+\s*,\s*\{([\s\S]*?)\}\s*\)/g;
+    /IMPLEMENT_SETTING_ENUM\s*\(\s*(\w+)\s*,\s*\w+::\w+\s*,\s*\{([\s\S]*?)\}\s*\)/g;
 
   for (const match of enumsCpp.matchAll(implPattern)) {
     const enumName = match[1]!;
@@ -116,7 +117,7 @@ function parseSettings(cpp: string, enums: Map<string, string[]>): Setting[] {
   // DECLARE(Type, name, default, R"(description)", flags)
   // DECLARE_WITH_ALIAS(..., flags, alias) or (..., flags, SETTING_ALIASES(alias1, alias2))
   const declarePattern =
-    /DECLARE(?:_WITH_ALIAS)?\s*\(\s*(\w+)\s*,\s*(\w+)\s*,\s*[^,]+\s*,\s*R"\(\s*([\s\S]*?)\s*\)"\s*,\s*[^,)]+(?:,\s*(?:SETTING_ALIASES\(([^)]*)\)|(\w+)))?/g;
+    /DECLARE(?:_WITH_ALIAS)?\s*\(\s*(\w+)\s*,\s*(\w+)\s*,\s*(?:"[^"]*"|[^,]+)\s*,\s*R"\(\s*([\s\S]*?)\s*\)"\s*,\s*[^,)]+(?:,\s*(?:SETTING_ALIASES\(([^)]*)\)|(\w+)))?/g;
 
   for (const match of cpp.matchAll(declarePattern)) {
     const cppType = match[1]!;
