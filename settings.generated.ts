@@ -283,9 +283,96 @@ export interface ClickHouseSettings {
   allow_execute_multiif_columnar?: boolean;
 
   /**
+   * Alias of `allow_ai_functions`.
+   * @since 26.5
+   */
+  allow_experimental_ai_functions?: boolean;
+
+  /**
    * Obsolete since v26.9: the analyzer cannot be disabled anymore. The analyzer is the query analysis and planning infrastructure that has been the default since v24.3. In v26.9 this setting was frozen at its only supported value, `1`, and the `compatibility` setting no longer reverts it. In v26.10 the query analysis it used to switch to was removed. For backward compatibility, setting it to `0` is accepted and replaced with `1`, so queries, session settings, settings profiles and client configurations that still set `enable_analyzer = 0` keep working, with the analyzer. To compare the behaviour or the performance of a query with the old query analysis, use a ClickHouse version older than v26.9.
    */
   allow_experimental_analyzer?: boolean;
+
+  /**
+   * Alias of `enable_cleanup_old_data_files_compaction`.
+   * @since 26.6
+   */
+  allow_experimental_cleanup_old_data_files_compaction?: boolean;
+
+  /**
+   * Alias of `allow_correlated_subqueries`.
+   * @since 25.6
+   */
+  allow_experimental_correlated_subqueries?: boolean;
+
+  /**
+   * Alias of `allow_database_glue_catalog`.
+   * @since 25.4
+   */
+  allow_experimental_database_glue_catalog?: boolean;
+
+  /**
+   * Alias of `enable_database_hms_catalog`.
+   * @since 25.6
+   */
+  allow_experimental_database_hms_catalog?: boolean;
+
+  /**
+   * Alias of `allow_database_iceberg`.
+   * @since 25.1
+   */
+  allow_experimental_database_iceberg?: boolean;
+
+  /**
+   * Alias of `enable_database_materialized_postgresql`.
+   */
+  allow_experimental_database_materialized_postgresql?: boolean;
+
+  /**
+   * Alias of `enable_database_paimon_rest_catalog`.
+   * @since 26.2
+   */
+  allow_experimental_database_paimon_rest_catalog?: boolean;
+
+  /**
+   * Alias of `allow_database_unity_catalog`.
+   * @since 25.4
+   */
+  allow_experimental_database_unity_catalog?: boolean;
+
+  /**
+   * Alias of `allow_delta_lake_writes`.
+   * @since 25.10
+   */
+  allow_experimental_delta_lake_writes?: boolean;
+
+  /**
+   * Alias of `enable_eval_table_function`.
+   * @since 26.8
+   */
+  allow_experimental_eval_table_function?: boolean;
+
+  /**
+   * Alias of `allow_expire_snapshots`.
+   * @since 26.4
+   */
+  allow_experimental_expire_snapshots?: boolean;
+
+  /**
+   * Alias of `enable_full_text_index`.
+   */
+  allow_experimental_full_text_index?: boolean;
+
+  /**
+   * Alias of `enable_funnel_functions`.
+   */
+  allow_experimental_funnel_functions?: boolean;
+
+  /**
+   * Alias of `allow_geo_types_in_iceberg`.
+   * @since 26.6
+   */
+  allow_experimental_geo_types_in_iceberg?: boolean;
 
   /**
    * Enable experimental hash functions
@@ -299,9 +386,77 @@ export interface ClickHouseSettings {
   allow_experimental_iceberg_compaction?: boolean;
 
   /**
+   * Alias of `allow_insert_into_iceberg`.
+   * @since 25.8
+   */
+  allow_experimental_insert_into_iceberg?: boolean;
+
+  /**
+   * Alias of `allow_join_right_table_sorting`.
+   */
+  allow_experimental_join_right_table_sorting?: boolean;
+
+  /**
+   * Alias of `enable_json_lazy_type_hints`.
+   * @since 26.4
+   */
+  allow_experimental_json_lazy_type_hints?: boolean;
+
+  /**
+   * Alias of `allow_kafka_offsets_storage_in_keeper`.
+   */
+  allow_experimental_kafka_offsets_storage_in_keeper?: boolean;
+
+  /**
+   * Alias of `enable_kusto_dialect`.
+   * @since 25.2
+   */
+  allow_experimental_kusto_dialect?: boolean;
+
+  /**
+   * Alias of `enable_lateral_join`.
+   * @since 26.11
+   */
+  allow_experimental_lateral_join?: boolean;
+
+  /**
+   * Alias of `enable_lightweight_delete`.
+   */
+  allow_experimental_lightweight_delete?: boolean;
+
+  /**
+   * Alias of `enable_lightweight_update`.
+   * @since 25.6
+   */
+  allow_experimental_lightweight_update?: boolean;
+
+  /**
+   * Alias of `enable_materialized_postgresql_table`.
+   */
+  allow_experimental_materialized_postgresql_table?: boolean;
+
+  /**
    * Enable experimental functions for natural language processing.
    */
   allow_experimental_nlp_functions?: boolean;
+
+  /**
+   * Alias of `enable_nullable_tuple_type`.
+   * @since 26.2
+   */
+  allow_experimental_nullable_tuple_type?: boolean;
+
+  /**
+   * Alias of `enable_object_storage_queue_hive_partitioning`.
+   * @since 26.2
+   */
+  allow_experimental_object_storage_queue_hive_partitioning?: boolean;
+
+  /**
+   * Alias of `enable_paimon_storage_engine`.
+   * @since 26.6
+   */
+  allow_experimental_paimon_storage_engine?: boolean;
 
   /**
    * Use up to `max_parallel_replicas` the number of replicas from each shard for SELECT query execution. Reading is parallelized and coordinated dynamically. 0 - disabled, 1 - enabled, silently disable them in case of failure, 2 - enabled, throw an exception in case of failure
@@ -309,10 +464,85 @@ export interface ClickHouseSettings {
   allow_experimental_parallel_reading_from_replicas?: bigint;
 
   /**
+   * Alias of `enable_polyglot_dialect`.
+   * @since 26.4
+   */
+  allow_experimental_polyglot_dialect?: boolean;
+
+  /**
+   * Alias of `optimize_use_projections`.
+   */
+  allow_experimental_projection_optimization?: boolean;
+
+  /**
+   * Alias of `enable_prql_dialect`.
+   * @since 25.2
+   */
+  allow_experimental_prql_dialect?: boolean;
+
+  /**
    * Allow the experimental `SHUFFLE` clause in `SELECT` queries. `SHUFFLE` is used in place of `ORDER BY` and returns the rows in a uniformly random order.
    * @since 26.12
    */
   allow_experimental_shuffle_query?: boolean;
+
+  /**
+   * Alias of `allow_statistics`.
+   */
+  allow_experimental_statistics?: boolean;
+
+  /**
+   * Alias of `enable_time_series_aggregate_functions`.
+   * @since 25.7
+   */
+  allow_experimental_time_series_aggregate_functions?: boolean;
+
+  /**
+   * Alias of `enable_time_series_table`.
+   */
+  allow_experimental_time_series_table?: boolean;
+
+  /**
+   * Alias of `enable_time_time64_type`.
+   * @since 25.8
+   */
+  allow_experimental_time_time64_type?: boolean;
+
+  /**
+   * Alias of `enable_time_series_aggregate_functions`.
+   * @since 25.2
+   */
+  allow_experimental_ts_to_grid_aggregate_function?: boolean;
+
+  /**
+   * Alias of `enable_unique_key`.
+   * @since 26.6
+   */
+  allow_experimental_unique_key?: boolean;
+
+  /**
+   * Alias of `allow_url_wildcard_from_index_pages`.
+   * @since 26.8
+   */
+  allow_experimental_url_wildcard_from_index_pages?: boolean;
+
+  /**
+   * Alias of `enable_ytsaurus_dictionary_source`.
+   * @since 25.9
+   */
+  allow_experimental_ytsaurus_dictionary_source?: boolean;
+
+  /**
+   * Alias of `enable_ytsaurus_table_engine`.
+   * @since 25.9
+   */
+  allow_experimental_ytsaurus_table_engine?: boolean;
+
+  /**
+   * Alias of `enable_ytsaurus_table_function`.
+   * @since 25.9
+   */
+  allow_experimental_ytsaurus_table_function?: boolean;
 
   /**
    * Allow to execute the Iceberg command `ALTER TABLE ... EXECUTE expire_snapshots`.
@@ -495,6 +725,11 @@ export interface ClickHouseSettings {
   allow_reserved_column_names?: boolean;
 
   /**
+   * Alias of `s3_allow_server_credentials_in_user_queries`.
+   */
+  allow_server_credentials_in_user_queries?: boolean;
+
+  /**
    * Control whether `SETTINGS` after `FORMAT` in `INSERT` queries is allowed or not. It is not recommended to use this, since this may interpret part of `SETTINGS` as values. Example: ```sql INSERT INTO FUNCTION null('foo String') SETTINGS max_threads=1 VALUES ('bar'); ``` But the following query will work only with `allow_settings_after_format_in_insert`: ```sql SET allow_settings_after_format_in_insert=1; INSERT INTO FUNCTION null('foo String') VALUES ('bar') SETTINGS max_threads=1; ``` Possible values: - 0 — Disallow. - 1 — Allow. <Note> Use this setting only for backward compatibility if your use cases depend on old syntax. </Note>
    */
   allow_settings_after_format_in_insert?: boolean;
@@ -509,6 +744,11 @@ export interface ClickHouseSettings {
    * @since 25.12
    */
   allow_special_serialization_kinds_in_output_formats?: boolean;
+
+  /**
+   * Alias of `allow_statistics_optimize`.
+   */
+  allow_statistic_optimize?: boolean;
 
   /**
    * Allows defining columns with [statistics](/reference/engines/table-engines/mergetree-family/mergetree#table_engine-mergetree-creating-a-table) and [manipulate statistics](/reference/engines/table-engines/mergetree-family/mergetree#column-statistics).
@@ -536,6 +776,11 @@ export interface ClickHouseSettings {
    * @since 26.11
    */
   allow_suspicious_indexes?: boolean;
+
+  /**
+   * Alias of `allow_suspicious_indexes`.
+   */
+  allow_suspicious_indices?: boolean;
 
   /**
    * Allows or restricts using [LowCardinality](/reference/data-types/lowcardinality) with data types with fixed size of 8 bytes or less: numeric data types and `FixedString(8_bytes_or_less)`. For small fixed values using of `LowCardinality` is usually inefficient, because ClickHouse stores a numeric index for each row. As a result: - Disk space usage can rise. - RAM consumption can be higher, depending on a dictionary size. - Some functions can work slower due to extra coding/encoding operations. Merge times in [MergeTree](/reference/engines/table-engines/mergetree-family/mergetree)-engine tables can grow due to all the reasons described above. Possible values: - 1 — Usage of `LowCardinality` is not restricted. - 0 — Usage of `LowCardinality` is restricted.
@@ -804,6 +1049,11 @@ export interface ClickHouseSettings {
    * If auto-adjusting is enabled through async_insert_use_adaptive_busy_timeout, minimum time to wait before dumping collected data per query since the first data appeared. It also serves as the initial value for the adaptive algorithm
    */
   async_insert_busy_timeout_min_ms?: number;
+
+  /**
+   * Alias of `async_insert_busy_timeout_max_ms`.
+   */
+  async_insert_busy_timeout_ms?: number;
 
   /**
    * For async INSERT queries in the replicated table, specifies that deduplication of inserting blocks should be performed. This setting only takes effect when [`deduplicate_insert`](#deduplicate_insert) is set to `backward_compatible_choice`.
@@ -1946,6 +2196,26 @@ export interface ClickHouseSettings {
   distributed_ddl_task_timeout?: bigint;
 
   /**
+   * Alias of `distributed_background_insert_batch`.
+   */
+  distributed_directory_monitor_batch_inserts?: boolean;
+
+  /**
+   * Alias of `distributed_background_insert_max_sleep_time_ms`.
+   */
+  distributed_directory_monitor_max_sleep_time_ms?: number;
+
+  /**
+   * Alias of `distributed_background_insert_sleep_time_ms`.
+   */
+  distributed_directory_monitor_sleep_time_ms?: number;
+
+  /**
+   * Alias of `distributed_background_insert_split_batch_on_failure`.
+   */
+  distributed_directory_monitor_split_batch_on_failure?: boolean;
+
+  /**
    * Enables or disables synchronous data insertion into a [Distributed](/reference/engines/table-engines/special/distributed) table. By default, when inserting data into a `Distributed` table, the ClickHouse server sends data to cluster nodes in background mode. When `distributed_foreground_insert=1`, the data is processed synchronously, and the `INSERT` operation succeeds only after all the data is saved on all shards (at least one replica for each shard if `internal_replication` is true). Possible values: - `0` — Data is inserted in background mode. - `1` — Data is inserted in synchronous mode. Cloud default value: `1`. **See Also** - [Distributed Table Engine](/reference/engines/table-engines/special/distributed) - [Managing Distributed Tables](/reference/statements/system#managing-distributed-tables)
    */
   distributed_foreground_insert?: boolean;
@@ -2173,6 +2443,11 @@ export interface ClickHouseSettings {
    * @since 25.9
    */
   enable_add_distinct_to_in_subqueries?: boolean;
+
+  /**
+   * Alias of `allow_experimental_analyzer`.
+   */
+  enable_analyzer?: boolean;
 
   /**
    * If set, ClickHouse will automatically enable this optimization when the partition key expression is deterministic and all columns used in the partition key expression are included in the primary key. This automatic derivation ensures that rows with the same primary key values will always belong to the same partition, making it safe to avoid cross-partition merges. Floating-point key columns are excluded from this derivation. The `FINAL` comparator is coarser than value identity for `Float32`, `Float64` and `BFloat16`: `-0.0` compares equal to `0.0`, and every `NaN` bit pattern compares equal to every other. A partition expression can tell exactly those values apart, so rows the comparator treats as one key can land in different partitions, and skipping the cross-partition merge would return all of them. The exclusion also applies when a float is nested inside a key column, for example `Tuple(Float64, UInt8)` or `Array(Float64)`.
@@ -2495,6 +2770,11 @@ export interface ClickHouseSettings {
   enable_paimon_storage_engine?: boolean;
 
   /**
+   * Alias of `allow_experimental_parallel_reading_from_replicas`.
+   */
+  enable_parallel_replicas?: bigint;
+
+  /**
    * Parallelize the final merge of the per-thread single-level aggregation hash tables. The key space is split into disjoint partitions by key hash, and each partition is merged independently: the merging thread enumerates all per-thread tables and combines the keys that belong to its partition, so no two threads ever touch the same key. If the setting is turned off, the single-level tables are merged serially on one thread. Aggregation by 8- and 16-bit keys keeps its own range-partitioned parallel merge regardless of this setting.
    * @since 26.9
    */
@@ -2754,6 +3034,12 @@ export interface ClickHouseSettings {
   engine_url_skip_empty_files?: boolean;
 
   /**
+   * Alias of `promql_evaluation_time`.
+   * @since 25.9
+   */
+  evaluation_time?: string;
+
+  /**
    * When enabled, ClickHouse will provide exact value for rows_before_limit_at_least statistic, but with the cost that the data before limit will have to be read completely
    * @since 26.2
    */
@@ -2828,6 +3114,11 @@ export interface ClickHouseSettings {
    * Max number of pairs that can be produced by the `extractKeyValuePairs` function. Used as a safeguard against consuming too much memory.
    */
   extract_key_value_pairs_max_pairs_per_row?: bigint;
+
+  /**
+   * Alias of `extract_key_value_pairs_max_pairs_per_row`.
+   */
+  extract_kvp_max_pairs_per_row?: bigint;
 
   /**
    * Whether to count extreme values (the minimums and maximums in columns of a query result). Accepts 0 or 1. By default, 0 (disabled). For more information, see the section "Extreme values".
@@ -2908,6 +3199,11 @@ export interface ClickHouseSettings {
   filesystem_prefetch_max_memory_usage?: bigint;
 
   /**
+   * Alias of `merge_tree_min_bytes_per_task_for_remote_reading`.
+   */
+  filesystem_prefetch_min_bytes_for_single_read_task?: bigint;
+
+  /**
    * Prefetch step in bytes. Zero means `auto` - approximately the best prefetch step will be auto deduced, but might not be 100% the best. The actual value might be different because of setting filesystem_prefetch_min_bytes_for_single_read_task
    */
   filesystem_prefetch_step_bytes?: bigint;
@@ -2965,6 +3261,11 @@ export interface ClickHouseSettings {
    * @since 26.11
    */
   force_data_skipping_indexes?: string;
+
+  /**
+   * Alias of `force_data_skipping_indexes`.
+   */
+  force_data_skipping_indices?: string;
 
   /**
    * Force independent `DISTINCT` evaluation per partition when it is applicable, but the cost heuristic decided not to use it. Only bypasses the cost heuristic of [allow_distinct_partitions_independently](#allow_distinct_partitions_independently); the remaining conditions still apply.
@@ -3581,6 +3882,11 @@ export interface ClickHouseSettings {
   ignore_data_skipping_indexes?: string;
 
   /**
+   * Alias of `ignore_data_skipping_indexes`.
+   */
+  ignore_data_skipping_indices?: string;
+
+  /**
    * If enabled, server will ignore all DROP table queries with specified probability (for Memory and JOIN engines it will replace DROP to TRUNCATE). Used for testing purposes
    */
   ignore_drop_queries_probability?: number;
@@ -3665,6 +3971,16 @@ export interface ClickHouseSettings {
    * The setting allows a user to provide own deduplication semantic in MergeTree/ReplicatedMergeTree For example, by providing a unique value for the setting in each INSERT statement, user can avoid the same inserted data being deduplicated. Possible values: - Any string `insert_deduplication_token` is used for deduplication _only_ when not empty. For the replicated tables by default the only 100 of the most recent inserts for each partition are deduplicated (see [replicated_deduplication_window](/reference/settings/merge-tree-settings/replicated-deduplication-window#replicated_deduplication_window), [replicated_deduplication_window_seconds](/reference/settings/merge-tree-settings/replicated-deduplication-window#replicated_deduplication_window_seconds)). For not replicated tables see [non_replicated_deduplication_window](/reference/settings/merge-tree-settings/other#non_replicated_deduplication_window). <Note> `insert_deduplication_token` is tracked per partition, so multiple partitions written by one insert can carry the same token. Without a token, the default content checksum is computed over the whole inserted block, so an insert is deduplicated only when its entire data matches a previous insert (a retry), not when a single partition's rows happen to coincide with a different insert. </Note> Example: ```sql CREATE TABLE test_table ( A Int64 ) ENGINE = MergeTree ORDER BY A SETTINGS non_replicated_deduplication_window = 100; INSERT INTO test_table SETTINGS insert_deduplication_token = 'test' VALUES (1); -- the next insert won't be deduplicated because insert_deduplication_token is different INSERT INTO test_table SETTINGS insert_deduplication_token = 'test1' VALUES (1); -- the next insert will be deduplicated because insert_deduplication_token -- is the same as one of the previous INSERT INTO test_table SETTINGS insert_deduplication_token = 'test' VALUES (2); SELECT * FROM test_table ┌─A─┐ │ 1 │ └───┘ ┌─A─┐ │ 1 │ └───┘ ```
    */
   insert_deduplication_token?: string;
+
+  /**
+   * Alias of `distributed_foreground_insert`.
+   */
+  insert_distributed_sync?: boolean;
+
+  /**
+   * Alias of `distributed_background_insert_timeout`.
+   */
+  insert_distributed_timeout?: bigint;
 
   /**
    * Approximate probability of failure for a keeper request during insert. Valid value is in interval [0.0f, 1.0f]
@@ -4411,6 +4727,11 @@ export interface ClickHouseSettings {
    * @since 26.2
    */
   max_insert_block_size_bytes?: bigint;
+
+  /**
+   * Alias of `max_insert_block_size`.
+   */
+  max_insert_block_size_rows?: bigint;
 
   /**
    * The maximum number of streams (columns) to delay final part flush. Default - auto (100 in case of underlying storage supports parallel write, for example S3 and disabled otherwise) Cloud default value: `50`.
@@ -5562,6 +5883,11 @@ export interface ClickHouseSettings {
   optimize_read_in_reverse_order_final?: boolean;
 
   /**
+   * Alias of `query_plan_reuse_storage_ordering_for_window_functions`.
+   */
+  optimize_read_in_window_order?: boolean;
+
+  /**
    * Detect conflicting and redundant comparison conditions on the same expression within AND chains. For example, `a < 1 AND a > 5` would be rewritten to `false`. A contradiction between two `equals` on the same expression (for example, `a = 1 AND a = 2`) is detected independently of this setting.
    * @since 26.8
    */
@@ -5742,6 +6068,11 @@ export interface ClickHouseSettings {
    * @since 26.9
    */
   order?: string;
+
+  /**
+   * Alias of `os_threads_nice_value_query`.
+   */
+  os_thread_priority?: string;
 
   /**
    * Linux nice value for materialized view threads. Lower values mean higher CPU priority. Requires CAP_SYS_NICE capability, otherwise no-op. Possible values: -20 to 19.
@@ -6805,6 +7136,11 @@ export interface ClickHouseSettings {
   replace_running_query_max_wait_ms?: number;
 
   /**
+   * Alias of `alter_sync`.
+   */
+  replication_alter_partitions_sync?: bigint;
+
+  /**
    * Specifies how long (in seconds) to wait for inactive replicas to execute [`ALTER`](/reference/statements/alter/index), [`OPTIMIZE`](/reference/statements/optimize) or [`TRUNCATE`](/reference/statements/truncate) queries. Possible values: - `0` — Do not wait. - Negative integer — Wait for unlimited time. - Positive integer — The number of seconds to wait.
    */
   replication_wait_for_inactive_replica_timeout?: bigint;
@@ -7122,6 +7458,12 @@ export interface ClickHouseSettings {
    * @since 26.11
    */
   secondary_indexes_enable_bulk_filtering?: boolean;
+
+  /**
+   * Alias of `secondary_indexes_enable_bulk_filtering`.
+   * @since 25.6
+   */
+  secondary_indices_enable_bulk_filtering?: boolean;
 
   /**
    * Wraps the query as a subquery with an explicit `SELECT` expression list. When non-empty, the result-producing query is wrapped as `SELECT <expr_list> FROM (<query>)`. This is a query-construction setting applied by the engine on the parsed query (wrapping it as a derived table), so it composes with the existing query and works on every protocol: it can be supplied via the HTTP URL parameter, an in-query `SETTINGS` clause, or a user profile. It shapes result-producing `SELECT` / `UNION` queries. For a write query (`INSERT … SELECT`, `CREATE … AS SELECT`) it takes effect only when the source `SELECT` carries it in its own `SETTINGS` clause; a value inherited from a profile or session, or set on the `INSERT` / `CREATE` statement itself, does not propagate into the source `SELECT` — the same non-propagation rule that applies to any other setting.
@@ -7792,6 +8134,11 @@ export interface ClickHouseSettings {
   use_parquet_metadata_cache?: boolean;
 
   /**
+   * Alias of `use_partition_pruning`.
+   */
+  use_partition_key?: boolean;
+
+  /**
    * Use partition minmax index bounds to prune more granules during primary key analysis for `MergeTree` tables, when a primary key column is also an input column of the partition key. For example, in a `MergeTree` table with `ORDER BY (id, event_time)` and `PARTITION BY toYYYYMM(event_time)`, ClickHouse will use the partition minmax index on `event_time` during primary key index analysis to make more informed granule-pruning decisions. Possible values: - 0 — Disabled. - 1 — Enabled.
    * @since 26.8
    */
@@ -8034,6 +8381,12 @@ export interface ClickHouseSettings {
    * @since 25.9
    */
   vector_search_index_fetch_multiplier?: number;
+
+  /**
+   * Alias of `vector_search_index_fetch_multiplier`.
+   * @since 25.6
+   */
+  vector_search_postfilter_multiplier?: number;
 
   /**
    * Enables a two-stage approximate vector search without index (brute force scan) over a `Quantized`-compressed column. When enabled, `ORDER BY L2Distance|cosineDistance(vec, reference) LIMIT k` against a column encoded with a `Quantized(...)` codec will 1. scan and filter the quantized vectors (this step produces `k * vector_search_index_fetch_multiplier` results), and 2. rescore the found vectors against original, full-precision vectors.
