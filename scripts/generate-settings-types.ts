@@ -7,6 +7,7 @@
  *   node --experimental-strip-types scripts/generate-settings-types.ts --no-cache  # Force re-fetch all versions
  */
 
+import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 const BASELINE = { year: 24, month: 11 };
@@ -308,6 +309,7 @@ async function main() {
 
   const ts = generateTypeScript(settings, versionMap, latestTag);
   writeFileSync(OUTPUT_FILE, ts);
+  execFileSync("npx", ["biome", "format", "--write", OUTPUT_FILE], { stdio: "inherit" });
   console.log(`\nWrote ${OUTPUT_FILE}`);
 }
 
