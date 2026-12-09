@@ -11,7 +11,13 @@ import {
   toUInt64,
 } from "../coercion.ts";
 import { Time } from "../constants.ts";
-import { type Codec, extractTypeArgs, parseTupleElements, parseTypeList } from "./base.ts";
+import {
+  type Codec,
+  extractTypeArgs,
+  type NamedElement,
+  parseTupleElements,
+  parseTypeList,
+} from "./base.ts";
 import {
   ArrayCodec,
   LowCardinalityCodec,
@@ -45,7 +51,7 @@ function parseJsonTypedPaths(type: string): { name: string; type: string }[] {
   const inner = extractTypeArgs(type);
   if (!inner) return [];
 
-  const elements = parseTupleElements(inner);
+  const elements = parseTupleElements(inner).map(stripSharedModifier);
 
   return elements
     .filter(
@@ -59,6 +65,16 @@ function parseJsonTypedPaths(type: string): { name: string; type: string }[] {
         el.name !== null && (el.name !== "SKIP" || el.quoted),
     )
     .map((el) => ({ name: el.name, type: el.type }));
+}
+
+/**
+ * `SHARED a T` (ClickHouse 26.11+) is typed path `a` of type `T`. SHARED changes
+ * only MergeTree storage, not the Native layout. A backtick-quoted `SHARED` is a
+ * path name.
+ */
+function stripSharedModifier(el: NamedElement): NamedElement {
+  if (el.name !== "SHARED" || el.quoted) return el;
+  return parseTupleElements(el.type)[0]!;
 }
 
 export function createCodec(type: string): Codec {
