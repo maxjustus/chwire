@@ -42,7 +42,8 @@ const QUERY =
   process.env.QUERY ??
   `SELECT number, toString(number) AS s, number / 3 AS f, number * 2 AS d FROM numbers(${ROWS})`;
 
-const RUNS = Number(process.argv[process.argv.indexOf("--runs") + 1] || 3);
+const runsIndex = process.argv.indexOf("--runs");
+const RUNS = runsIndex === -1 ? 3 : Number(process.argv[runsIndex + 1]);
 const INCLUDE_HTTP = process.argv.includes("--http");
 const INCLUDE_CLI = process.argv.includes("--cli");
 
