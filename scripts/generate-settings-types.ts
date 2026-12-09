@@ -114,13 +114,16 @@ function parseSettings(cpp: string, enums: Map<string, string[]>): Setting[] {
 
   // Match DECLARE and DECLARE_WITH_ALIAS macros
   // DECLARE(Type, name, default, R"(description)", flags)
+  // DECLARE_WITH_ALIAS(..., flags, alias) or (..., flags, SETTING_ALIASES(alias1, alias2))
   const declarePattern =
-    /DECLARE(?:_WITH_ALIAS)?\s*\(\s*(\w+)\s*,\s*(\w+)\s*,\s*[^,]+\s*,\s*R"\(\s*([\s\S]*?)\s*\)"\s*,\s*[^)]+\)/g;
+    /DECLARE(?:_WITH_ALIAS)?\s*\(\s*(\w+)\s*,\s*(\w+)\s*,\s*[^,]+\s*,\s*R"\(\s*([\s\S]*?)\s*\)"\s*,\s*[^,)]+(?:,\s*(?:SETTING_ALIASES\(([^)]*)\)|(\w+)))?/g;
 
   for (const match of cpp.matchAll(declarePattern)) {
     const cppType = match[1]!;
     const name = match[2]!;
     const description = match[3]!;
+    const aliasList = match[4] ?? match[5];
+    const aliases = aliasList ? aliasList.split(",").map((alias) => alias.trim()) : [];
 
     // Map C++ type to TypeScript
     let tsType = TYPE_MAP[cppType];
@@ -135,12 +138,18 @@ function parseSettings(cpp: string, enums: Map<string, string[]>): Setting[] {
       }
     }
 
-    settings.push({
+    const setting = {
       name,
       type: cppType,
       description: cleanDescription(description),
       tsType,
-    });
+    };
+    settings.push(setting);
+    for (const alias of aliases) {
+      // Upstream gives allow_statistic_optimize to two settings.
+      if (settings.some((s) => s.name === alias)) continue;
+      settings.push({ ...setting, name: alias, description: `Alias of \`${name}\`.` });
+    }
   }
 
   return settings;

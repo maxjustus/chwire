@@ -6,6 +6,10 @@
 
 - `JSON` types with `SHARED` typed paths (ClickHouse 26.11+), such as `JSON(SHARED a UInt32)`, decode and encode. They threw `Unknown type`.
 
+### Changed
+
+- `ClickHouseSettings` types the settings of ClickHouse 26.11, and also setting aliases such as `allow_experimental_json_lazy_type_hints`.
+
 ### Package
 
 - Include the runtime files required to import `@maxjustus/chwire/source` from the npm package.
