@@ -562,6 +562,19 @@ describe("JSON", () => {
     assert.strictEqual(obj0.SKIP, 7);
   });
 
+  it("parses SHARED typed paths and a typed path named SHARED", async () => {
+    // ClickHouse 26.11+ prefixes a typed path with SHARED and backtick-quotes
+    // a path literally named SHARED.
+    const type = "JSON(SHARED `SHARED` UInt8, SHARED a UInt32, b String)";
+    const columns: ColumnDef[] = [{ name: "j", type }];
+    const rows = [[{ SHARED: 1, a: 2, b: "x" }]];
+    const decoded = decodeBatch(encodeNativeRows(columns, rows));
+
+    assert.deepStrictEqual(decoded.columns, columns);
+    const obj0 = toArrayRows(decoded)[0]![0] as Record<string, unknown>;
+    assert.deepStrictEqual(obj0, { SHARED: 1, a: 2, b: "x" });
+  });
+
   it("handles JSON with typed paths and dynamic paths together", async () => {
     const columns: ColumnDef[] = [{ name: "j", type: "JSON(currency String, amount Int64)" }];
     const rows = [

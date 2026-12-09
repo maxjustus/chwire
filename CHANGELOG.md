@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixed
+
+- `JSON` types with `SHARED` typed paths (ClickHouse 26.11+), such as `JSON(SHARED a UInt32)`, decode and encode. They threw `Unknown type`.
+
 ### Package
 
 - Include the runtime files required to import `@maxjustus/chwire/source` from the npm package.

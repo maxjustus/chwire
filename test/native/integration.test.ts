@@ -300,4 +300,38 @@ describe("Native format integration", { timeout: 120000 }, () => {
     assert.strictEqual(decodedRows[1]![2], 42n);
     assert.strictEqual(decodedRows[2]![2], null);
   });
+
+  it("round-trips JSON SHARED typed paths through MergeTree", async (t) => {
+    const versionBytes = await collectBytes(
+      query("SELECT version() FORMAT TSV", { url, auth, sessionId }),
+    );
+    const [major, minor] = new TextDecoder().decode(versionBytes).split(".").map(Number);
+    if (major! * 100 + minor! < 2611) {
+      t.skip("SHARED typed paths need ClickHouse 26.11+");
+      return;
+    }
+
+    const table = "test_native_json_shared";
+    const type = "JSON(SHARED `SHARED` UInt8, SHARED a UInt32, b String)";
+    const columns: ColumnDef[] = [
+      { name: "id", type: "Int32" },
+      { name: "j", type },
+    ];
+    const rows = [
+      [1, { SHARED: 1, a: 2, b: "x" }],
+      [2, { SHARED: 3, a: 4, b: "y", extra: "z" }],
+    ];
+
+    const { decoded, decodedRows } = await roundTripTable({
+      table,
+      createSql: `CREATE TABLE ${table} (id Int32, j ${type}) ENGINE = MergeTree ORDER BY id`,
+      columns,
+      rows,
+      orderBy: "id",
+      settings: "output_format_native_use_flattened_dynamic_and_json_serialization=1",
+    });
+
+    assert.deepStrictEqual(decoded.columns, columns);
+    assert.deepStrictEqual(decodedRows, rows);
+  });
 });
